@@ -22,14 +22,17 @@ public class MarketMonitor {
     public void processTick(double price){
         if(totalTicks == 0){
             tickChange=0;
-            lowestPrice = price;
-            highestPrice = price;
         } else{
             tickChange=price-currentPrice;
         }
         currentPrice = price;
         totalTicks++;
-        
+
+        if(totalTicks == 1){
+            lowestPrice = price;
+            highestPrice = price;
+        }
+
         if(lowestPrice > currentPrice){
             lowestPrice = currentPrice;
         }
